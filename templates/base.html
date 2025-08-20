@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Egg Master - Perfect Boiled Eggs Every Time</title>
+    {% load static %}
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    <link rel="stylesheet" href="{% static 'css/logo.css' %}">
+    {% block extra_css %}{% endblock %}
+    
+</head>
+<body>
+    {% include 'components/navigation.html' %}
+    
+    <div class="container">
+        {% block content %}
+        <!-- Content will be overridden by child templates -->
+        {% endblock %}
+    </div>
+    
+    {% include 'components/footer.html' %}
+
+    {% block extra_js %}{% endblock %}
+    <script src="{% static 'js/navigation.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Egg Timer - Egg Master{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/timer.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="timer-container">
+    <!-- Decorative logo -->
+    <div class="timer-logo">
+        {% include 'components/logo.html' with size='logo-small' animated='true' %}
+    </div>
+    
+    <!-- Decorative egg elements -->
+    <div class="egg-decoration"></div>
+    <div class="egg-decoration"></div>
+    <div class="egg-decoration"></div>
+    
+    <div class="timer-input">
+        <div class="time-input">
+            <label for="minutes">Minutes</label>
+            <input type="number" id="minutes" min="0" max="59" value="3" placeholder="0">
+        </div>
+        <div class="time-input">
+            <label for="seconds">Seconds</label>
+            <input type="number" id="seconds" min="0" max="59" value="0" placeholder="0">
+        </div>
+    </div>
+    
+    <div class="timer-circle" id="timerCircle">
+        <!-- SVG Progress Ring -->
+        <svg class="progress-ring" width="300" height="300">
+            <circle class="background" cx="150" cy="150" r="140"></circle>
+            <circle class="progress" cx="150" cy="150" r="140" id="progressCircle"></circle>
+        </svg>
+        
+        <div class="timer-display" id="timerDisplay">03:00</div>
+        <div class="timer-label" id="timerLabel">Ready to Start</div>
+    </div>
+    
+    <div class="timer-controls">
+        <button class="timer-btn start-btn" id="startBtn">
+            <span class="btn-text">Start</span>
+        </button>
+        <button class="timer-btn pause-btn" id="pauseBtn" style="display: none;">
+            <span class="btn-text">Pause</span>
+        </button>
+        <button class="timer-btn reset-btn" id="resetBtn">
+            <span class="btn-text">Reset</span>
+        </button>
+    </div>
+</div>
+
+<!-- Timer completion modal -->
+<div id="timerModal" class="modal" style="display: none;">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>🥚 Time's Up! 🥚</h2>
+        </div>
+        <div class="modal-body">
+            <p>Your eggs are ready! Don't forget to remove them from the heat.</p>
+            <div class="egg-tips">
+                <h3>Perfect Egg Tips:</h3>
+                <ul>
+                    <li>For soft-boiled: 3-4 minutes</li>
+                    <li>For medium-boiled: 5-6 minutes</li>
+                    <li>For hard-boiled: 8-10 minutes</li>
+                </ul>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="timer-btn start-btn" onclick="closeModal()">Start New Timer</button>
+            <button class="timer-btn reset-btn" onclick="resetTimer()">Reset</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/timer.js' %}"></script>
+{% endblock %}

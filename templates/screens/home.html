@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="hero-section">
+    <div class="hero-logo">
+        {% include 'components/logo.html' with size='logo-large' animated='true' %}
+    </div>
+    <h1 class="hero-title">Welcome to Great Omelets!</h1>
+    <p class="hero-subtitle">Master the art of perfect egg cooking with our intelligent timer and expert guidance</p>
+    <a href="/timer/" class="cta-button">
+        🥚 Start Cooking
+    </a>
+</div>
+
+<div class="features-grid">
+    <div class="feature-card">
+        <div class="feature-icon">⏰</div>
+        <h3 class="feature-title">Perfect Timing</h3>
+        <p class="feature-description">Set the perfect cooking time for your eggs based on size, doneness, and altitude with our intelligent algorithm</p>
+    </div>
+    
+    <div class="feature-card">
+        <div class="feature-icon">⚙️</div>
+        <h3 class="feature-title">Custom Preferences</h3>
+        <p class="feature-description">Customize your egg cooking settings and save your favorite configurations for quick access</p>
+    </div>
+    
+    <div class="feature-card">
+        <div class="feature-icon">📚</div>
+        <h3 class="feature-title">Learn & Improve</h3>
+        <p class="feature-description">Master the art of perfect egg boiling with our comprehensive tutorial system and expert tips</p>
+    </div>
+</div>
+{% endblock %}

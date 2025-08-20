@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Breakfast Color Adjuster - Egg Master{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/breakfast.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="background-container">
+    <div class="background-image" id="bgImage"></div>
+    <div class="overlay"></div>
+</div>
+
+<div class="content">
+    <header>
+        <h1>Breakfast Time Color Adjuster</h1>
+        <p class="subtitle">Modify the appearance of the levitating breakfast scene with real-time color controls</p>
+    </header>
+    
+    <div class="controls">
+        <div class="control-group">
+            <h3>Brightness</h3>
+            <div class="slider-container">
+                <input type="range" id="brightness" min="0" max="200" value="80" step="1">
+                <span class="value-display" id="brightnessValue">80%</span>
+            </div>
+        </div>
+        
+        <div class="control-group">
+            <h3>Contrast</h3>
+            <div class="slider-container">
+                <input type="range" id="contrast" min="0" max="200" value="120" step="1">
+                <span class="value-display" id="contrastValue">120%</span>
+            </div>
+        </div>
+        
+        <div class="control-group">
+            <h3>Saturation</h3>
+            <div class="slider-container">
+                <input type="range" id="saturation" min="0" max="200" value="110" step="1">
+                <span class="value-display" id="saturationValue">110%</span>
+            </div>
+        </div>
+        
+        <div class="control-group">
+            <h3>Hue Rotation</h3>
+            <div class="slider-container">
+                <input type="range" id="hue" min="0" max="360" value="0" step="1">
+                <span class="value-display" id="hueValue">0deg</span>
+            </div>
+        </div>
+        
+        <div class="control-group">
+            <h3>Blur</h3>
+            <div class="slider-container">
+                <input type="range" id="blur" min="0" max="20" value="0" step="0.5">
+                <span class="value-display" id="blurValue">0px</span>
+            </div>
+        </div>
+        
+        <div class="presets">
+            <button class="preset-btn" data-brightness="100" data-contrast="100" data-saturation="100" data-hue="0" data-blur="0">Original</button>
+            <button class="preset-btn" data-brightness="120" data-contrast="130" data-saturation="120" data-hue="0" data-blur="0">Vibrant</button>
+            <button class="preset-btn" data-brightness="70" data-contrast="120" data-saturation="80" data-hue="0" data-blur="0">Moody</button>
+            <button class="preset-btn" data-brightness="90" data-contrast="110" data-saturation="150" data-hue="0" data-blur="0">Color Pop</button>
+            <button class="preset-btn" data-brightness="110" data-contrast="90" data-saturation="0" data-hue="0" data-blur="0">Black & White</button>
+            <button class="preset-btn" data-brightness="100" data-contrast="100" data-saturation="120" data-hue="270" data-blur="0">Purple Tone</button>
+            <button class="preset-btn" data-brightness="80" data-contrast="100" data-saturation="100" data-hue="180" data-blur="2">Dreamy</button>
+            <button class="preset-btn" data-brightness="130" data-contrast="80" data-saturation="130" data-hue="40" data-blur="0">Warm Golden</button>
+        </div>
+    </div>
+    
+    <div class="image-info">
+        <div class="info-card">
+            <h3>About the Image</h3>
+            <p>"Breakfast time. A fried egg and a frying pan with a watch levitate in the air" is a surreal and creative Premium Photo from Freepik that plays with the concept of time during breakfast preparation.</p>
+        </div>
+        
+        <div class="info-card">
+            <h3>Color Adjustment Tips</h3>
+            <p>Use brightness to control light levels, contrast to enhance differences between light and dark areas, saturation to intensify or reduce colors, hue to shift color tones, and blur to create depth or dreamy effects.</p>
+        </div>
+    </div>
+    
+    <footer>
+        <p>Created with the "Breakfast time" Premium Photo from Freepik | Color Adjustment Interface</p>
+    </footer>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/breakfast.js' %}"></script>
+{% endblock %}

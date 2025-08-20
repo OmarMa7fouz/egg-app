@@ -1,0 +1,163 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/preferences.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="preferences-container">
+    <!-- Header with Logo -->
+    <div class="preferences-header">
+        <div class="header-logo">
+            {% include 'components/logo.html' with size='logo-small' animated='true' %}
+        </div>
+        <h1 class="preferences-title">Cooking Preferences</h1>
+        <p class="preferences-subtitle">Customize your egg cooking experience to perfection</p>
+    </div>
+
+    <!-- Preferences Form -->
+    <div class="preferences-form-container">
+        <form method="post" class="preferences-form">
+            {% csrf_token %}
+            
+            <!-- Egg Size Preferences -->
+            <div class="preference-section">
+                <h2 class="section-title">
+                    <span class="section-icon">🥚</span>
+                    Egg Size Preferences
+                </h2>
+                <div class="form-group">
+                    <label for="{{ form.preferred_egg_size.id_for_label }}" class="form-label">
+                        Preferred Egg Size
+                    </label>
+                    <div class="select-wrapper">
+                        {{ form.preferred_egg_size }}
+                    </div>
+                    {% if form.preferred_egg_size.help_text %}
+                        <small class="help-text">{{ form.preferred_egg_size.help_text }}</small>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Cooking Preferences -->
+            <div class="preference-section">
+                <h2 class="section-title">
+                    <span class="section-icon">⏰</span>
+                    Cooking Preferences
+                </h2>
+                <div class="form-group">
+                    <label for="{{ form.preferred_doneness.id_for_label }}" class="form-label">
+                        Preferred Doneness
+                    </label>
+                    <div class="select-wrapper">
+                        {{ form.preferred_doneness }}
+                    </div>
+                    {% if form.preferred_doneness.help_text %}
+                        <small class="help-text">{{ form.preferred_doneness.help_text }}</small>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Altitude Settings -->
+            <div class="preference-section">
+                <h2 class="section-title">
+                    <span class="section-icon">🏔️</span>
+                    Altitude Settings
+                </h2>
+                <div class="form-group">
+                    <label for="{{ form.altitude.id_for_label }}" class="form-label">
+                        Your Altitude (feet above sea level)
+                    </label>
+                    <div class="input-wrapper">
+                        {{ form.altitude }}
+                        <span class="unit">ft</span>
+                    </div>
+                    {% if form.altitude.help_text %}
+                        <small class="help-text">{{ form.altitude.help_text }}</small>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Notification Preferences -->
+            <div class="preference-section">
+                <h2 class="section-title">
+                    <span class="section-icon">🔔</span>
+                    Notification Preferences
+                </h2>
+                <div class="form-group checkbox-group">
+                    <label class="checkbox-label">
+                        {{ form.sound_notifications }}
+                        <span class="checkmark"></span>
+                        Enable Sound Notifications
+                    </label>
+                    {% if form.sound_notifications.help_text %}
+                        <small class="help-text">{{ form.sound_notifications.help_text }}</small>
+                    {% endif %}
+                </div>
+                <div class="form-group checkbox-group">
+                    <label class="checkbox-label">
+                        {{ form.visual_notifications }}
+                        <span class="checkmark"></span>
+                        Enable Visual Notifications
+                    </label>
+                    {% if form.visual_notifications.help_text %}
+                        <small class="help-text">{{ form.visual_notifications.help_text }}</small>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Cooking Tips -->
+            <div class="preference-section">
+                <h2 class="section-title">
+                    <span class="section-icon">💡</span>
+                    Cooking Tips
+                </h2>
+                <div class="tips-container">
+                    <div class="tip-card">
+                        <h3>Soft Boiled (3-4 min)</h3>
+                        <p>Runny yolk, firm white - perfect for dipping toast</p>
+                    </div>
+                    <div class="tip-card">
+                        <h3>Medium Boiled (5-6 min)</h3>
+                        <p>Slightly firm yolk, great for salads</p>
+                    </div>
+                    <div class="tip-card">
+                        <h3>Hard Boiled (8-10 min)</h3>
+                        <p>Fully cooked yolk, ideal for deviled eggs</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form Actions -->
+            <div class="form-actions">
+                <button type="submit" class="save-btn">
+                    <span class="btn-icon">💾</span>
+                    Save Preferences
+                </button>
+                <a href="/timer/" class="timer-btn">
+                    <span class="btn-icon">⏰</span>
+                    Start Cooking
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Success Message -->
+{% if messages %}
+<div class="messages-container">
+    {% for message in messages %}
+    <div class="message message-{{ message.tags }}">
+        <span class="message-icon">
+            {% if message.tags == 'success' %}✅
+            {% elif message.tags == 'error' %}❌
+            {% elif message.tags == 'warning' %}⚠️
+            {% else %}ℹ️{% endif %}
+        </span>
+        {{ message }}
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

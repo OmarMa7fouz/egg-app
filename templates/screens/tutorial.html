@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Egg Master - Tutorial{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="tutorial-header">
+        <img src="{% static 'images/great_omelets_logo.png' %}" alt="Great Omelets Logo" class="logo">
+        <h1>Egg Boiling Tutorial</h1>
+        <p class="subtitle">Master the art of perfect egg boiling with our comprehensive guide!</p>
+    </div>
+    
+    <div class="tutorial-section">
+        <h2>Step-by-Step Guide</h2>
+        
+        <div class="step">
+            <h3>Step 1: Prepare Your Eggs</h3>
+            <p>Take eggs out of the refrigerator 30 minutes before cooking to bring them to room temperature. This prevents cracking when placed in hot water.</p>
+        </div>
+        
+        <div class="step">
+            <h3>Step 2: Boil Water</h3>
+            <p>Fill a pot with enough water to cover the eggs by at least 1 inch. Bring water to a rolling boil over high heat.</p>
+        </div>
+        
+        <div class="step">
+            <h3>Step 3: Add Eggs</h3>
+            <p>Gently lower eggs into the boiling water using a spoon or slotted spoon. Reduce heat to maintain a gentle simmer.</p>
+        </div>
+        
+        <div class="step">
+            <h3>Step 4: Timing</h3>
+            <ul>
+                <li><strong>Soft Boiled:</strong> 3-4 minutes for runny yolk</li>
+                <li><strong>Medium Boiled:</strong> 5-6 minutes for slightly firm yolk</li>
+                <li><strong>Hard Boiled:</strong> 8-10 minutes for fully cooked yolk</li>
+            </ul>
+        </div>
+        
+        <div class="step">
+            <h3>Step 5: Cool Eggs</h3>
+            <p>Immediately transfer eggs to a bowl of ice water to stop the cooking process. Let them cool for at least 5 minutes.</p>
+        </div>
+    </div>
+    
+    <div class="tips-section">
+        <h2>Pro Tips</h2>
+        <ul>
+            <li>Use older eggs (1-2 weeks old) for easier peeling</li>
+            <li>Add a pinch of salt to the water to prevent cracking</li>
+            <li>Don't overcrowd the pot - leave space between eggs</li>
+            <li>Altitude affects cooking time - adjust accordingly</li>
+            <li>Store boiled eggs in the refrigerator for up to 1 week</li>
+        </ul>
+    </div>
+    
+    <div class="troubleshooting">
+        <h2>Troubleshooting</h2>
+        <div class="problem">
+            <h4>Eggs Crack When Boiling</h4>
+            <p>Solution: Bring eggs to room temperature first and add them gently to simmering water.</p>
+        </div>
+        <div class="problem">
+            <h4>Difficult to Peel</h4>
+            <p>Solution: Use older eggs and cool them quickly in ice water after cooking.</p>
+        </div>
+        <div class="problem">
+            <h4>Green Ring Around Yolk</h4>
+            <p>Solution: Don't overcook eggs and cool them immediately after cooking.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

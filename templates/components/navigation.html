@@ -1,0 +1,34 @@
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="/" class="nav-logo">
+            {% include 'components/logo.html' with size='logo-small' %}
+        </a>
+        
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a href="/" class="nav-link">Home</a>
+            </li>
+            <li class="nav-item">
+                <a href="/timer/" class="nav-link">Timer</a>
+            </li>
+            <li class="nav-item">
+                <a href="/preferences/" class="nav-link">Preferences</a>
+            </li>
+            <li class="nav-item">
+                <a href="/tutorial/" class="nav-link">Tutorial</a>
+            </li>
+            <li class="nav-item">
+                <a href="/breakfast/" class="nav-link">Breakfast</a>
+            </li>
+            <li class="nav-item">
+                <a href="/contact/" class="nav-link">Contact</a>
+            </li>
+        </ul>
+        
+        <div class="nav-toggle">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+    </div>
+</nav>

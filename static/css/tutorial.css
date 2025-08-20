@@ -1,0 +1,95 @@
+.tutorial-header {
+    text-align: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #ff8c42, #ff6b35);
+    color: white;
+    border-radius: 15px 15px 0 0;
+    animation: fadeIn 1s ease-in;
+}
+
+.logo {
+    max-width: 150px;
+    margin-bottom: 10px;
+    animation: bounce 1.5s infinite;
+}
+
+.subtitle {
+    font-size: 1.2em;
+    opacity: 0.9;
+}
+
+.tutorial-section, .tips-section, .troubleshooting {
+    margin: 20px 0;
+    padding: 20px;
+    background: linear-gradient(135deg, #f5f5dc, #faf0e6, #ffe4b5);
+    border-radius: 15px;
+    backdrop-filter: blur(5px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    color: #5d4037;
+}
+
+.step, .problem {
+    margin: 15px 0;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.step:hover, .problem:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+h2 {
+    color: #ff8c42;
+    margin-bottom: 15px;
+}
+
+h3, h4 {
+    color: #5d4037;
+    margin-bottom: 10px;
+}
+
+ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+ul li {
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(93, 64, 55, 0.2);
+}
+
+ul li:last-child {
+    border-bottom: none;
+}
+
+strong {
+    color: #ff6b35;
+}
+
+@media (max-width: 600px) {
+    .tutorial-header {
+        padding: 15px;
+    }
+    .logo {
+        max-width: 100px;
+    }
+    .tutorial-section, .tips-section, .troubleshooting {
+        padding: 10px;
+    }
+    .step, .problem {
+        padding: 10px;
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
